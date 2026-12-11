@@ -1,0 +1,1483 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Daily Bubbly — Visual &amp; Interactive UI Redesign Concept</title>
+  <meta name="description" content="Interactive redesign concept for Daily Bubbly: custom inline SVG Sage &amp; Toddler mascots, tier badges, cascade pop preview, and Light/Dark glass UI." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='32%25' cy='28%25' r='70%25'%3E%3Cstop offset='0%25' stop-color='%23ffffff'/%3E%3Cstop offset='45%25' stop-color='%236dd5fa'/%3E%3Cstop offset='100%25' stop-color='%232980b9'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='url(%23g)' stroke='%230ea5e9' stroke-width='2.5'/%3E%3Cellipse cx='22' cy='20' rx='7' ry='4' transform='rotate(-25 22 20)' fill='rgba(255,255,255,0.85)'/%3E%3Ccircle cx='35' cy='36' r='11' fill='rgba(255,255,255,0.28)' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-grad: radial-gradient(circle at 18% 12%, #e6f6ff 0%, #f3f9fd 44%, #eef4fb 100%);
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --surface-soft: #f1f7fc;
+      --border: #d5e6f2;
+      --border-strong: #b4d2e6;
+      --text: #15293f;
+      --text-muted: #557089;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.11);
+      --mint: #10b981;
+      --mint-soft: rgba(16, 185, 129, 0.14);
+      --coral: #f97316;
+      --coral-soft: rgba(249, 115, 22, 0.14);
+      --danger: #e11d48;
+      --gold: #f59e0b;
+      --shadow-card: 0 20px 48px -18px rgba(15, 45, 78, 0.16), 0 2px 10px rgba(15, 45, 78, 0.05);
+      --shadow-pill: 0 2px 8px rgba(15, 45, 78, 0.06);
+      --board-bg: linear-gradient(160deg, #f8fcff 0%, #eaf4fb 100%);
+      --bubble-d0: rgba(14, 165, 233, 0.10);
+      --bubble-d1: rgba(56, 189, 248, 0.15);
+      --bubble-d2: rgba(99, 102, 241, 0.15);
+      --bubble-d3: rgba(20, 184, 166, 0.18);
+      --stroke-d0: #0284c7;
+      --stroke-d1: #0ea5e9;
+      --stroke-d2: #6366f1;
+      --stroke-d3: #0d9488;
+      --font-sans: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-grad: radial-gradient(circle at 20% 10%, #0f253d 0%, #091322 52%, #050b14 100%);
+      --surface: rgba(15, 28, 46, 0.84);
+      --surface-solid: #0f1d30;
+      --surface-soft: #15263d;
+      --border: #223956;
+      --border-strong: #32527a;
+      --text: #eef6ff;
+      --text-muted: #93afc9;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --mint: #34d399;
+      --mint-soft: rgba(52, 211, 153, 0.16);
+      --coral: #fb923c;
+      --coral-soft: rgba(251, 146, 60, 0.18);
+      --danger: #fb7185;
+      --gold: #fbbf24;
+      --shadow-card: 0 24px 60px -16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(125, 211, 252, 0.08);
+      --shadow-pill: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --board-bg: linear-gradient(160deg, #0b1829 0%, #0e2138 100%);
+      --bubble-d0: rgba(56, 189, 248, 0.12);
+      --bubble-d1: rgba(96, 165, 250, 0.16);
+      --bubble-d2: rgba(129, 140, 248, 0.18);
+      --bubble-d3: rgba(45, 212, 191, 0.20);
+      --stroke-d0: #38bdf8;
+      --stroke-d1: #60a5fa;
+      --stroke-d2: #a5b4fc;
+      --stroke-d3: #2dd4bf;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background: var(--bg-grad);
+      transition: background 0.3s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .concept-banner {
+      background: linear-gradient(90deg, rgba(2, 132, 199, 0.12), rgba(16, 185, 129, 0.12));
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+    .concept-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+    }
+
+    .shell {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px 14px 28px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 10px rgba(2, 132, 199, 0.25));
+    }
+    .brand-title {
+      font-size: 21px;
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+    .brand-title span { color: var(--accent); }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .icon-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      box-shadow: var(--shadow-pill);
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .pill-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+    .pill-btn:active { transform: scale(0.97); }
+    .pill-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+    .mode-tab {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 750;
+      padding: 9px 8px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mode-tab.active {
+      background: var(--surface-solid);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(15, 45, 78, 0.10);
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .panel-title {
+      font-size: 19px;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      margin: 2px 0;
+    }
+    .panel-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .tier-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .tier-strip::-webkit-scrollbar { display: none; }
+    .tier-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 750;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .tier-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .tier-chip svg { width: 15px; height: 15px; }
+
+    .arena-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .seg-group {
+      display: inline-flex;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 750;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .board-frame {
+      position: relative;
+      border-radius: 20px;
+      background: var(--board-bg);
+      border: 1px solid var(--border);
+      padding: 8px;
+      overflow: hidden;
+    }
+    .board-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 410px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Interactive SVG bubble styling */
+    .b-node { cursor: pointer; }
+    .b-circle {
+      transition: fill 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease, filter 0.18s ease;
+    }
+    .b-node:hover .b-circle { filter: brightness(1.06); }
+    .b-dot {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.15s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .b-node:hover .b-dot { transform: scale(1.22); }
+
+    .b-cascade .b-circle {
+      stroke: var(--coral) !important;
+      stroke-width: 3.6 !important;
+      stroke-dasharray: 7 4;
+      fill: var(--coral-soft) !important;
+    }
+    .b-target .b-circle {
+      stroke: var(--accent) !important;
+      stroke-width: 4.2 !important;
+      filter: drop-shadow(0 0 10px rgba(2, 132, 199, 0.35));
+    }
+    .b-survive .b-circle {
+      stroke: var(--mint) !important;
+      stroke-dasharray: 3 3;
+    }
+    .b-winner .b-circle {
+      stroke: var(--mint) !important;
+      stroke-width: 5 !important;
+      fill: var(--mint-soft) !important;
+      filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.45));
+    }
+    .b-wrong .b-circle {
+      stroke: var(--danger) !important;
+      stroke-width: 4 !important;
+      fill: rgba(225, 29, 72, 0.14) !important;
+    }
+    .b-popping {
+      animation: popOut 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform-box: fill-box;
+      transform-origin: center;
+      pointer-events: none;
+    }
+    @keyframes popOut {
+      0% { transform: scale(1); opacity: 1; }
+      45% { transform: scale(1.12); opacity: 0.7; }
+      100% { transform: scale(0.6); opacity: 0; }
+    }
+
+    .legend-bar {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .mascot-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .mascot-avatar {
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+      animation: floatGentle 3.6s ease-in-out infinite;
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .mascot-name {
+      font-size: 11px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .mascot-speech {
+      font-size: 13.5px;
+      font-weight: 650;
+      line-height: 1.42;
+      color: var(--text);
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 11px;
+      flex-wrap: wrap;
+    }
+    .tries {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .try-pip {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      transition: all 0.2s ease;
+    }
+    .try-pip.spent {
+      background: var(--border-strong);
+      box-shadow: none;
+      opacity: 0.45;
+    }
+    .status-msg {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .status-msg.win { color: var(--mint); }
+    .status-msg.lose { color: var(--danger); }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .btn {
+      appearance: none;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 750;
+      padding: 10px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease, opacity 0.18s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn.alt {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn.alt:hover:not(:disabled) {
+      background: var(--surface-solid);
+      border-color: var(--accent);
+    }
+    .btn.mint {
+      background: var(--mint);
+      color: #052e22;
+    }
+
+    /* Asset Kit Showcase */
+    .kit-section { margin-top: 4px; }
+    .kit-heading {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 14px 0 8px;
+    }
+    .kit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    @media (min-width: 480px) {
+      .kit-grid.four { grid-template-columns: repeat(4, 1fr); }
+      .kit-grid.seven { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kit-tile {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .kit-tile svg { width: 58px; height: 58px; flex-shrink: 0; }
+    #kitBadgesGrid .kit-tile svg { width: 38px; height: 38px; }
+    .kit-label { font-size: 11.5px; font-weight: 750; color: var(--text); }
+    .kit-note { font-size: 10.5px; color: var(--text-muted); line-height: 1.3; }
+
+    .compare-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+    .compare-box strong { color: var(--text); }
+    .compare-list { margin: 6px 0 0; padding-left: 18px; }
+    .compare-list li { margin-bottom: 4px; }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="concept-banner">
+    <span class="concept-pill">REDESIGN CONCEPT</span>
+    <span>Interactive SVG &amp; UI overhaul prototype for <strong>dailybubbly.com</strong> — zero raster placeholders</span>
+  </div>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <radialGradient id="logoGrad" cx="32%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="42%" stop-color="#7dd3fc" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </radialGradient>
+          </defs>
+          <circle cx="32" cy="32" r="28" fill="url(#logoGrad)" stroke="#0284c7" stroke-width="2.5" />
+          <ellipse cx="21" cy="19" rx="7.5" ry="4" transform="rotate(-24 21 19)" fill="rgba(255,255,255,0.88)" />
+          <circle cx="35" cy="36" r="11.5" fill="rgba(255,255,255,0.28)" stroke="#ffffff" stroke-width="2" />
+          <circle cx="32" cy="33" r="4" fill="#10b981" />
+        </svg>
+        <div>
+          <div class="brand-title">daily<span> bubbly</span></div>
+          <div class="brand-sub">Nested-Nim Strategy · Vector UI Concept</div>
+        </div>
+      </div>
+      <div class="icon-actions">
+        <button class="pill-btn" id="soundBtn" type="button" title="Toggle Web Audio pop SFX">SFX: On</button>
+        <button class="pill-btn" id="themeBtn" type="button" title="Switch Light / Dark mode">Dark</button>
+      </div>
+    </header>
+
+    <nav class="mode-tabs" role="tablist" aria-label="Prototype views">
+      <button class="mode-tab active" data-tab="daily" type="button">Daily Puzzle</button>
+      <button class="mode-tab" data-tab="arena" type="button">VS Sage / Toddler</button>
+      <button class="mode-tab" data-tab="kit" type="button">SVG Asset Kit</button>
+    </nav>
+
+    <!-- VIEW 1: DAILY CHALLENGE -->
+    <section class="card" id="view-daily">
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow" id="dailyEyebrow">
+            <span id="dailyTierBadgeInline"></span>
+            <span id="dailyTierName">MONDAY · SPROUT</span>
+          </div>
+          <h1 class="panel-title">Find the 1 winning first pop</h1>
+          <div class="panel-sub">Popping a bubble also pops every bubble surrounding it. Inner bubbles survive.</div>
+        </div>
+      </div>
+
+      <div class="tier-strip" id="dailyTierStrip" aria-label="Select daily difficulty tier"></div>
+
+      <div class="board-frame">
+        <svg class="board-svg" id="dailyBoard" viewBox="0 0 500 500" role="img" aria-label="Daily Bubbly board"></svg>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>Selected</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--coral)"></span>Surroundings also pop</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--mint)"></span>Inside stays safe</span>
+      </div>
+
+      <div class="mascot-bar">
+        <div class="mascot-avatar" id="dailySageAvatar"></div>
+        <div>
+          <div class="mascot-name">The Sage · Vector Mascot</div>
+          <div class="mascot-speech" id="dailySageSpeech">Hover any bubble to preview the cascade—then tap to lock your opening move.</div>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <div class="tries" id="dailyTries" aria-label="Remaining guesses"></div>
+        <div class="status-msg" id="dailyMsg">3 guesses remaining</div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn alt" id="dailyResetBtn" type="button">Reset Puzzle</button>
+        <button class="btn alt" id="dailyHintBtn" type="button">Reveal Cascade Hint</button>
+        <button class="btn mint" id="dailyShareBtn" type="button" hidden>Copy Result Grid</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FULL GAME ARENA (VS SAGE OR TODDLER) -->
+    <section class="card" id="view-arena" hidden>
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">PLAYABLE ARENA · EXACT SPRAGUE-GRUNDY SOLVER</div>
+          <h2 class="panel-title" id="arenaTitle">Level 1 · 5 Bubbles</h2>
+          <div class="panel-sub">Pop turns back &amp; forth. Whoever pops the last bubble wins.</div>
+        </div>
+      </div>
+
+      <div class="arena-controls">
+        <div class="seg-group" aria-label="Choose AI opponent">
+          <button class="seg-btn active" data-opp="sage" type="button">VS The Sage (Perfect)</button>
+          <button class="seg-btn" data-opp="toddler" type="button">VS The Toddler (Random)</button>
+        </div>
+        <div class="seg-group" aria-label="Level bubble count">
+          <button class="seg-btn" id="lvlDownBtn" type="button">− Bubble</button>
+          <button class="seg-btn" id="lvlUpBtn" type="button">+ Bubble</button>
+        </div>
+      </div>
+
+      <div class="board-frame">
+        <svg class="board-svg" id="arenaBoard" viewBox="0 0 500 500" role="img" aria-label="Arena Bubbly board"></svg>
+      </div>
+
+      <div class="mascot-bar">
+        <div class="mascot-avatar" id="arenaAvatar"></div>
+        <div>
+          <div class="mascot-name" id="arenaOppName">The Sage · Optimal Solver</div>
+          <div class="mascot-speech" id="arenaSpeech">Your move first. If this opening board favors Player 2, you can Pass Turn 1!</div>
+        </div>
+      </div>
+
+      <div class="status-row">
+        <div class="status-msg" id="arenaStatus">Turn 1 · Your move</div>
+        <div class="status-msg" id="arenaParityHint" style="font-size:11.5px;"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="arenaPassBtn" type="button">Pass 1st Turn</button>
+        <button class="btn alt" id="arenaNewBtn" type="button">New Board</button>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SVG ASSET KIT & BEFORE/AFTER -->
+    <section class="card kit-section" id="view-kit" hidden>
+      <div class="panel-head">
+        <div>
+          <div class="eyebrow">DELIVERABLE PREVIEW · 100% SCALABLE INLINE SVG</div>
+          <h2 class="panel-title">Cohesive Mascot &amp; Tier System</h2>
+          <div class="panel-sub">Replaces ChatGPT raster PNGs with lightweight crisp SVGs (&lt;12 KB total) that adapt to Light &amp; Dark themes.</div>
+        </div>
+      </div>
+
+      <div class="kit-heading">1. The Sage — 4 Expressive States (replacing sage_*.png)</div>
+      <div class="kit-grid four" id="kitSageGrid"></div>
+
+      <div class="kit-heading">2. The Toddler — 3 Playful States (for itch.io / Arena mode)</div>
+      <div class="kit-grid" id="kitToddlerGrid" style="grid-template-columns: repeat(3, 1fr);"></div>
+
+      <div class="kit-heading">3. Mon–Sun Difficulty Tier Badges (7 Vector Emblems)</div>
+      <div class="kit-grid seven" id="kitBadgesGrid"></div>
+
+      <div class="kit-heading">4. What This Redesign Solves for Daily Bubbly</div>
+      <div class="compare-box">
+        <strong>Why it converts new players faster:</strong>
+        <ul class="compare-list">
+          <li><strong>Zero-friction onboarding:</strong> Hovering any bubble highlights its surrounding cascade in coral &amp; safe inner bubbles in mint—explaining the core twist visually in 2 seconds.</li>
+          <li><strong>Consistent vector identity:</strong> All 4 Sage expressions, Toddler states, Mon–Sun emblems, favicon, and OG card share one unified glass-bubble style.</li>
+          <li><strong>Light &amp; Dark contrast:</strong> Crisp legibility on desktop and mobile with zero external image requests.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Built as an interactive redesign pitch for <strong>samicas</strong> · All Daily puzzles verified 1-unique-solution via exact bitmask solver
+    </div>
+  </main>
+
+  <script>
+    'use strict';
+
+    // =========================================================================
+    // 1. Custom Inline SVG Mascots & Tier Badges
+    // =========================================================================
+    function sageSVG(mood = 'neutral') {
+      const brows = {
+        neutral: '<path d="M25 27 Q31 24 36 27 M44 27 Q49 24 55 27" stroke="#0f3b5c" stroke-width="2.4" stroke-linecap="round" fill="none"/>',
+        hint:    '<path d="M25 25 Q31 21 36 25 M44 28 Q49 26 55 28" stroke="#0f3b5c" stroke-width="2.4" stroke-linecap="round" fill="none"/>',
+        smug:    '<path d="M25 26 Q31 24 36 27 M44 23 Q50 20 55 25" stroke="#0f3b5c" stroke-width="2.5" stroke-linecap="round" fill="none"/>',
+        wry:     '<path d="M25 28 Q31 25 36 25 M44 25 Q49 25 55 28" stroke="#0f3b5c" stroke-width="2.4" stroke-linecap="round" fill="none"/>'
+      }[mood] || '';
+
+      const mouth = {
+        neutral: '<path d="M35 45 Q40 48 45 45" stroke="#0f3b5c" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
+        hint:    '<circle cx="40" cy="46" r="2.6" fill="#0f3b5c"/>',
+        smug:    '<path d="M34 44 Q41 50 47 43" stroke="#0f3b5c" stroke-width="2.4" stroke-linecap="round" fill="none"/>',
+        wry:     '<path d="M35 47 Q40 44 46 46" stroke="#0f3b5c" stroke-width="2.2" stroke-linecap="round" fill="none"/>'
+      }[mood] || '';
+
+      const sparkle = mood === 'hint'
+        ? '<path d="M65 14 L67 19 L72 21 L67 23 L65 28 L63 23 L58 21 L63 19 Z" fill="#f59e0b"/>'
+        : mood === 'smug'
+        ? '<circle cx="64" cy="18" r="4" fill="#10b981" opacity="0.85"/><circle cx="69" cy="25" r="2.2" fill="#10b981"/>'
+        : '';
+
+      return `
+        <svg viewBox="0 0 80 80" width="100%" height="100%" aria-hidden="true">
+          <defs>
+            <radialGradient id="sg-${mood}" cx="32%" cy="26%" r="72%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="48%" stop-color="#bae6fd"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </radialGradient>
+          </defs>
+          <circle cx="40" cy="40" r="31" fill="url(#sg-${mood})" stroke="#0284c7" stroke-width="2.4"/>
+          <ellipse cx="26" cy="22" rx="8" ry="4" transform="rotate(-26 26 22)" fill="rgba(255,255,255,0.88)"/>
+          <!-- Wise beard bubbles -->
+          <circle cx="30" cy="57" r="6.5" fill="rgba(255,255,255,0.85)" stroke="#7dd3fc" stroke-width="1.3"/>
+          <circle cx="40" cy="60" r="7.5" fill="rgba(255,255,255,0.92)" stroke="#7dd3fc" stroke-width="1.3"/>
+          <circle cx="50" cy="57" r="6.5" fill="rgba(255,255,255,0.85)" stroke="#7dd3fc" stroke-width="1.3"/>
+          <!-- Round gold spectacles -->
+          <circle cx="31" cy="35" r="7.5" fill="rgba(255,255,255,0.35)" stroke="#f59e0b" stroke-width="2.2"/>
+          <circle cx="49" cy="35" r="7.5" fill="rgba(255,255,255,0.35)" stroke="#f59e0b" stroke-width="2.2"/>
+          <line x1="38.5" y1="35" x2="41.5" y2="35" stroke="#f59e0b" stroke-width="2.2"/>
+          <!-- Eyes -->
+          <circle cx="31.5" cy="35.5" r="2.5" fill="#0f2942"/>
+          <circle cx="49.5" cy="35.5" r="2.5" fill="#0f2942"/>
+          <circle cx="32.4" cy="34.5" r="0.9" fill="#ffffff"/>
+          <circle cx="50.4" cy="34.5" r="0.9" fill="#ffffff"/>
+          ${brows}
+          ${mouth}
+          ${sparkle}
+        </svg>
+      `;
+    }
+
+    function toddlerSVG(mood = 'happy') {
+      const mouth = {
+        happy: '<path d="M33 44 Q40 52 47 44 Z" fill="#be123c" stroke="#881337" stroke-width="1.5"/>',
+        silly: '<path d="M33 45 Q40 51 47 45" stroke="#881337" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M38 48 Q40 54 43 48" fill="#fb7185"/>',
+        oops:  '<ellipse cx="40" cy="47" rx="4" ry="5" fill="#881337"/>'
+      }[mood] || '';
+      return `
+        <svg viewBox="0 0 80 80" width="100%" height="100%" aria-hidden="true">
+          <defs>
+            <radialGradient id="td-${mood}" cx="30%" cy="25%" r="72%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="48%" stop-color="#a7f3d0"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </radialGradient>
+          </defs>
+          <path d="M39 10 Q44 3 49 9 Q46 14 40 13" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="40" cy="42" r="29" fill="url(#td-${mood})" stroke="#059669" stroke-width="2.4"/>
+          <ellipse cx="26" cy="24" rx="7.5" ry="3.8" transform="rotate(-24 26 24)" fill="rgba(255,255,255,0.88)"/>
+          <!-- Rosy cheeks -->
+          <circle cx="24" cy="43" r="4" fill="rgba(251, 113, 133, 0.45)"/>
+          <circle cx="56" cy="43" r="4" fill="rgba(251, 113, 133, 0.45)"/>
+          <!-- Big playful eyes -->
+          <circle cx="31" cy="36" r="3.6" fill="#064e3b"/>
+          <circle cx="49" cy="36" r="3.6" fill="#064e3b"/>
+          <circle cx="32.2" cy="34.5" r="1.3" fill="#ffffff"/>
+          <circle cx="50.2" cy="34.5" r="1.3" fill="#ffffff"/>
+          ${mouth}
+        </svg>
+      `;
+    }
+
+    const TIERS = [
+      { key: 'MON', day: 'Monday',    label: 'Sprout',      color: '#10b981', rings: 1 },
+      { key: 'TUE', day: 'Tuesday',   label: 'Ripple',      color: '#0ea5e9', rings: 2 },
+      { key: 'WED', day: 'Wednesday', label: 'Prism',       color: '#3b82f6', rings: 2 },
+      { key: 'THU', day: 'Thursday',  label: 'Vortex',      color: '#6366f1', rings: 3 },
+      { key: 'FRI', day: 'Friday',    label: 'Zenith',      color: '#8b5cf6', rings: 3 },
+      { key: 'SAT', day: 'Saturday',  label: 'Eclipse',     color: '#f59e0b', rings: 4 },
+      { key: 'SUN', day: 'Sunday',    label: 'Grandmaster', color: '#ef4444', rings: 4 },
+    ];
+
+    function tierBadgeSVG(tier) {
+      let inner = '';
+      for (let i = 1; i <= tier.rings; i++) {
+        inner += `<circle cx="16" cy="16" r="${12 - i * 2.2}" fill="none" stroke="${tier.color}" stroke-width="1.6" opacity="${0.9 - i * 0.14}"/>`;
+      }
+      return `
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="${tier.color}1F" stroke="${tier.color}" stroke-width="2"/>
+          ${inner}
+          <circle cx="16" cy="16" r="3" fill="${tier.color}"/>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 2. Web Audio Soft Bubble Pop Synthesizer (Zero external assets)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+    function playPop(pitch = 420) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const now = audioCtx.currentTime;
+        osc.frequency.setValueAtTime(pitch, now);
+        osc.frequency.exponentialRampToValueAtTime(pitch * 1.9, now + 0.08);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // 3. Exact Combinatorial Nested-Nim Solver & Circle-Packing Layout Engine
+    // =========================================================================
+    function computeAncestorMasks(parents) {
+      return parents.map((_, i) => {
+        let m = 0, cur = i;
+        while (cur !== -1) {
+          m |= (1 << cur);
+          cur = parents[cur];
+        }
+        return m;
+      });
+    }
+
+    function solveAllWinningMoves(parents, activeMask) {
+      const anc = computeAncestorMasks(parents);
+      const memo = new Map();
+      function isWin(mask) {
+        if (mask === 0) return false;
+        if (memo.has(mask)) return memo.get(mask);
+        for (let i = 0; i < parents.length; i++) {
+          if (mask & (1 << i)) {
+            if (!isWin(mask & ~anc[i])) {
+              memo.set(mask, true);
+              return true;
+            }
+          }
+        }
+        memo.set(mask, false);
+        return false;
+      }
+      const wins = [];
+      for (let i = 0; i < parents.length; i++) {
+        if (activeMask & (1 << i)) {
+          if (!isWin(activeMask & ~anc[i])) wins.push(i);
+        }
+      }
+      return wins;
+    }
+
+    function computeDepths(parents) {
+      return parents.map((_, i) => {
+        let d = 0, cur = parents[i];
+        while (cur !== -1) { d++; cur = parents[cur]; }
+        return d;
+      });
+    }
+
+    function packNestedCircles(parents) {
+      const n = parents.length;
+      const children = Array.from({ length: n }, () => []);
+      const roots = [];
+      for (let i = 0; i < n; i++) {
+        if (parents[i] === -1) roots.push(i);
+        else children[parents[i]].push(i);
+      }
+
+      // Compute subtree weight for proportional sizing
+      const weight = new Array(n).fill(1);
+      function calcWeight(u) {
+        let w = 1;
+        for (const c of children[u]) w += calcWeight(c) * 0.78;
+        weight[u] = w;
+        return w;
+      }
+      roots.forEach(calcWeight);
+
+      const coords = Array.from({ length: n }, () => ({ cx: 250, cy: 250, r: 40 }));
+
+      function placeGroup(nodes, cx, cy, containerR) {
+        if (!nodes.length) return;
+        if (nodes.length === 1) {
+          const u = nodes[0];
+          const r = Math.min(containerR * 0.78, 178);
+          coords[u] = { cx, cy, r };
+          placeGroup(children[u], cx, cy, r);
+          return;
+        }
+        // Arrange multiple sibling circles cleanly without overlap
+        const k = nodes.length;
+        const sumW = nodes.reduce((s, u) => s + Math.sqrt(weight[u]), 0);
+        const ringR = containerR * (k === 2 ? 0.46 : k === 3 ? 0.50 : 0.54);
+        const maxChildR = k === 2
+          ? containerR * 0.40
+          : Math.min(containerR - ringR - 8, ringR * Math.sin(Math.PI / k) * 0.88);
+
+        nodes.forEach((u, idx) => {
+          const angle = (idx / k) * Math.PI * 2 - Math.PI / 2 + (k === 2 ? 0.28 : 0.2);
+          const share = (Math.sqrt(weight[u]) / sumW) * k;
+          const r = Math.max(15, Math.min(maxChildR, maxChildR * (0.76 + 0.18 * share)));
+          const dist = Math.min(ringR, Math.max(0, containerR - r - 9));
+          const x = cx + Math.cos(angle) * dist;
+          const y = cy + Math.sin(angle) * dist;
+          coords[u] = { cx: x, cy: y, r };
+          placeGroup(children[u], x, y, r);
+        });
+      }
+
+      placeGroup(roots, 250, 250, 232);
+      return coords;
+    }
+
+    function renderBubblesSVG(svgEl, parents, activeMask, opts = {}) {
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const coords = opts.coords || packNestedCircles(parents);
+      const depths = computeDepths(parents);
+      const anc = computeAncestorMasks(parents);
+      svgEl.innerHTML = '';
+
+      // Render outer-to-inner (by depth) so inner dots are always clickable above outer fills
+      const order = parents.map((_, i) => i).sort((a, b) => depths[a] - depths[b]);
+
+      for (const i of order) {
+        if (!(activeMask & (1 << i))) continue;
+        const { cx, cy, r } = coords[i];
+        const d = depths[i] % 4;
+
+        const g = document.createElementNS(svgNS, 'g');
+        g.setAttribute('class', 'b-node');
+        g.dataset.id = String(i);
+
+        const circle = document.createElementNS(svgNS, 'circle');
+        circle.setAttribute('cx', cx.toFixed(1));
+        circle.setAttribute('cy', cy.toFixed(1));
+        circle.setAttribute('r', r.toFixed(1));
+        circle.setAttribute('class', 'b-circle');
+        circle.setAttribute('fill', `var(--bubble-d${d})`);
+        circle.setAttribute('stroke', `var(--stroke-d${d})`);
+        circle.setAttribute('stroke-width', r > 60 ? '2.6' : '2.2');
+
+        // Subtle glass specular arc on larger bubbles
+        const arc = document.createElementNS(svgNS, 'ellipse');
+        arc.setAttribute('cx', (cx - r * 0.32).toFixed(1));
+        arc.setAttribute('cy', (cy - r * 0.34).toFixed(1));
+        arc.setAttribute('rx', Math.max(3, r * 0.18).toFixed(1));
+        arc.setAttribute('ry', Math.max(1.8, r * 0.08).toFixed(1));
+        arc.setAttribute('transform', `rotate(-32 ${(cx - r * 0.32).toFixed(1)} ${(cy - r * 0.34).toFixed(1)})`);
+        arc.setAttribute('fill', 'rgba(255,255,255,0.45)');
+        arc.setAttribute('pointer-events', 'none');
+
+        // Hit ring along rim + invisible dot hit halo so outer bubbles are always crisp to tap
+        const hitRing = document.createElementNS(svgNS, 'circle');
+        hitRing.setAttribute('cx', cx.toFixed(1));
+        hitRing.setAttribute('cy', cy.toFixed(1));
+        hitRing.setAttribute('r', r.toFixed(1));
+        hitRing.setAttribute('fill', 'none');
+        hitRing.setAttribute('stroke', 'transparent');
+        hitRing.setAttribute('stroke-width', '14');
+
+        // Interactive tap handle on top-right rim (inspired by Daily Bubbly's blue dot, upgraded!)
+        const angle = -0.65 + (i % 3) * 0.25;
+        const dotX = cx + Math.cos(angle) * (r - 2);
+        const dotY = cy + Math.sin(angle) * (r - 2);
+        const dotHit = document.createElementNS(svgNS, 'circle');
+        dotHit.setAttribute('cx', dotX.toFixed(1));
+        dotHit.setAttribute('cy', dotY.toFixed(1));
+        dotHit.setAttribute('r', '14');
+        dotHit.setAttribute('fill', 'transparent');
+
+        const dot = document.createElementNS(svgNS, 'circle');
+        dot.setAttribute('cx', dotX.toFixed(1));
+        dot.setAttribute('cy', dotY.toFixed(1));
+        dot.setAttribute('r', r < 24 ? '5.2' : '6.5');
+        dot.setAttribute('class', 'b-dot');
+        dot.setAttribute('fill', `var(--stroke-d${d})`);
+        dot.setAttribute('stroke', '#ffffff');
+        dot.setAttribute('stroke-width', '2');
+
+        g.appendChild(circle);
+        g.appendChild(hitRing);
+        g.appendChild(arc);
+        g.appendChild(dotHit);
+        g.appendChild(dot);
+
+        if (opts.wrongMask && (opts.wrongMask & (1 << i))) g.classList.add('b-wrong');
+        if (opts.winnerId === i) g.classList.add('b-winner');
+
+        g.addEventListener('mouseenter', () => {
+          if (opts.locked) return;
+          highlightCascade(svgEl, parents, anc, i);
+        });
+        g.addEventListener('mouseleave', () => {
+          clearCascade(svgEl);
+        });
+        g.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!opts.locked && opts.onSelect) opts.onSelect(i, g);
+        });
+
+        svgEl.appendChild(g);
+      }
+    }
+
+    function highlightCascade(svgEl, parents, anc, targetIdx) {
+      const targetAncMask = anc[targetIdx];
+      // Nodes inside targetIdx (descendants) stay safe!
+      const nodes = svgEl.querySelectorAll('.b-node');
+      nodes.forEach((node) => {
+        const id = Number(node.dataset.id);
+        node.classList.remove('b-target', 'b-cascade', 'b-survive');
+        if (id === targetIdx) {
+          node.classList.add('b-target');
+        } else if (targetAncMask & (1 << id)) {
+          node.classList.add('b-cascade');
+        } else if (anc[id] & (1 << targetIdx)) {
+          node.classList.add('b-survive');
+        }
+      });
+    }
+
+    function clearCascade(svgEl) {
+      svgEl.querySelectorAll('.b-node').forEach((n) => n.classList.remove('b-target', 'b-cascade', 'b-survive'));
+    }
+
+    // =========================================================================
+    // 4. Daily Challenge Mode (4 Verified Unique-Solution Puzzles)
+    // =========================================================================
+    const DAILY_PUZZLES = [
+      {
+        tierIdx: 0, // MON
+        title: 'Monday · 6 Bubbles',
+        parents: [-1, 0, 0, 0, 3, 0],
+        winMove: 3,
+        explain: 'Popping that nested bubble also pops the giant outer bubble—leaving 4 balanced singletons (even Nim-sum = 0) so the Sage must lose!'
+      },
+      {
+        tierIdx: 2, // WED
+        title: 'Wednesday · 8 Bubbles',
+        parents: [-1, 0, 0, 0, 1, -1, 4, 1],
+        winMove: 6,
+        explain: 'Popping the deepest level-3 bubble clears its 3 surrounding rings while leaving the inner sibling pairs symmetric!'
+      },
+      {
+        tierIdx: 4, // FRI
+        title: 'Friday · 10 Bubbles',
+        parents: [-1, 0, -1, -1, -1, 1, -1, -1, -1, 5],
+        winMove: 9,
+        explain: 'The depth-3 bubble breaks the asymmetric chain, leaving an even number of identical isolated bubbles!'
+      },
+      {
+        tierIdx: 6, // SUN
+        title: 'Sunday · 12 Bubbles',
+        parents: [-1, -1, 0, 2, 3, 2, 0, 6, 7, 7, 1, 0],
+        winMove: 3,
+        explain: 'Popping that level-2 container removes the huge root chain while leaving the inner pair and right subtrees in exact Grundy balance (XOR = 0)!'
+      }
+    ];
+
+    let dailyState = { idx: 0, triesLeft: 3, wrongMask: 0, status: 'playing', history: [] };
+
+    function renderDaily() {
+      const puz = DAILY_PUZZLES[dailyState.idx];
+      const tier = TIERS[puz.tierIdx];
+
+      document.getElementById('dailyTierBadgeInline').innerHTML = tierBadgeSVG(tier);
+      document.getElementById('dailyTierBadgeInline').style.display = 'inline-flex';
+      document.getElementById('dailyTierBadgeInline').style.width = '18px';
+      document.getElementById('dailyTierBadgeInline').style.height = '18px';
+      document.getElementById('dailyTierName').textContent = `${tier.day.toUpperCase()} · ${tier.label.toUpperCase()}`;
+
+      // Tier strip
+      const strip = document.getElementById('dailyTierStrip');
+      strip.innerHTML = '';
+      DAILY_PUZZLES.forEach((p, i) => {
+        const t = TIERS[p.tierIdx];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tier-chip${i === dailyState.idx ? ' active' : ''}`;
+        btn.innerHTML = `${tierBadgeSVG(t)}<span>${t.key} (${p.parents.length})</span>`;
+        btn.onclick = () => {
+          dailyState = { idx: i, triesLeft: 3, wrongMask: 0, status: 'playing', history: [] };
+          renderDaily();
+        };
+        strip.appendChild(btn);
+      });
+
+      // Tries
+      const triesEl = document.getElementById('dailyTries');
+      triesEl.innerHTML = '';
+      for (let i = 0; i < 3; i++) {
+        const pip = document.createElement('span');
+        pip.className = `try-pip${i >= dailyState.triesLeft ? ' spent' : ''}`;
+        triesEl.appendChild(pip);
+      }
+
+      const msgEl = document.getElementById('dailyMsg');
+      const speechEl = document.getElementById('dailySageSpeech');
+      const avatarEl = document.getElementById('dailySageAvatar');
+      const shareBtn = document.getElementById('dailyShareBtn');
+
+      if (dailyState.status === 'won') {
+        avatarEl.innerHTML = sageSVG('wry');
+        speechEl.textContent = `Well played! ${puz.explain}`;
+        msgEl.textContent = `Solved in ${4 - dailyState.triesLeft} guess(es)!`;
+        msgEl.className = 'status-msg win';
+        shareBtn.hidden = false;
+      } else if (dailyState.status === 'lost') {
+        avatarEl.innerHTML = sageSVG('smug');
+        speechEl.textContent = `Highlighted in mint is the sole winning pop. ${puz.explain}`;
+        msgEl.textContent = 'Out of guesses—try another day tier!';
+        msgEl.className = 'status-msg lose';
+        shareBtn.hidden = false;
+      } else {
+        avatarEl.innerHTML = sageSVG(dailyState.triesLeft < 3 ? 'hint' : 'neutral');
+        if (dailyState.triesLeft === 3) {
+          speechEl.textContent = 'Hover any bubble to preview the cascade—then tap to lock your opening move.';
+        }
+        msgEl.textContent = `${dailyState.triesLeft} guess${dailyState.triesLeft === 1 ? '' : 'es'} remaining`;
+        msgEl.className = 'status-msg';
+        shareBtn.hidden = true;
+      }
+
+      const fullMask = (1 << puz.parents.length) - 1;
+      renderBubblesSVG(document.getElementById('dailyBoard'), puz.parents, fullMask, {
+        locked: dailyState.status !== 'playing',
+        wrongMask: dailyState.wrongMask,
+        winnerId: dailyState.status !== 'playing' ? puz.winMove : null,
+        onSelect: (id) => {
+          if (dailyState.wrongMask & (1 << id)) return;
+          if (id === puz.winMove) {
+            playPop(580);
+            dailyState.history.push('🟩');
+            dailyState.status = 'won';
+            renderDaily();
+          } else {
+            playPop(250);
+            dailyState.history.push('🟥');
+            dailyState.wrongMask |= (1 << id);
+            dailyState.triesLeft -= 1;
+            if (dailyState.triesLeft <= 0) {
+              dailyState.status = 'lost';
+            } else {
+              document.getElementById('dailySageSpeech').textContent =
+                'Not quite—that move leaves a winning reply for me! Watch the coral cascade rings.';
+            }
+            renderDaily();
+          }
+        }
+      });
+    }
+
+    document.getElementById('dailyResetBtn').onclick = () => {
+      dailyState = { idx: dailyState.idx, triesLeft: 3, wrongMask: 0, status: 'playing', history: [] };
+      renderDaily();
+    };
+
+    document.getElementById('dailyHintBtn').onclick = () => {
+      const puz = DAILY_PUZZLES[dailyState.idx];
+      const svgEl = document.getElementById('dailyBoard');
+      const anc = computeAncestorMasks(puz.parents);
+      const hintTargets = puz.parents.map((_, i) => i).filter(i => i !== puz.winMove && !(dailyState.wrongMask & (1 << i)));
+      // Briefly preview the winning cascade vs a decoy hint
+      const depth = computeDepths(puz.parents)[puz.winMove];
+      document.getElementById('dailySageAvatar').innerHTML = sageSVG('hint');
+      document.getElementById('dailySageSpeech').textContent =
+        `Sage Hint: Look at a bubble nested ${depth} layer(s) deep—popping it clears ${depth + 1} nested rings at once!`;
+      if (hintTargets.length) highlightCascade(svgEl, puz.parents, anc, puz.winMove);
+      setTimeout(() => clearCascade(svgEl), 1100);
+    };
+
+    document.getElementById('dailyShareBtn').onclick = () => {
+      const puz = DAILY_PUZZLES[dailyState.idx];
+      const tier = TIERS[puz.tierIdx];
+      const text = `Daily Bubbly (${tier.key} · ${puz.parents.length} bubbles)\n${dailyState.history.join('')} ${dailyState.status === 'won' ? '✨' : '🫧'}`;
+      navigator.clipboard?.writeText(text);
+      const btn = document.getElementById('dailyShareBtn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy Result Grid'; }, 1400);
+    };
+
+    // =========================================================================
+    // 5. Playable Arena Mode (VS The Sage [Optimal] or The Toddler [Random])
+    // =========================================================================
+    let arena = {
+      opp: 'sage',
+      bubbleCount: 6,
+      parents: [],
+      coords: [],
+      mask: 0,
+      turn: 1,
+      playerTurn: true,
+      over: false
+    };
+
+    function generateArenaBoard(n) {
+      for (let t = 0; t < 200; t++) {
+        const parents = new Array(n).fill(-1);
+        const depths = new Array(n).fill(0);
+        for (let i = 1; i < n; i++) {
+          const cands = [-1];
+          for (let j = 0; j < i; j++) {
+            if (depths[j] < 3) cands.push(j);
+          }
+          const p = cands[Math.floor(Math.random() * cands.length)];
+          parents[i] = p;
+          depths[i] = p === -1 ? 0 : depths[p] + 1;
+        }
+        if (Math.max(...depths) >= 1) return parents;
+      }
+      return [-1, 0, -1, 2, -1];
+    }
+
+    function initArena() {
+      arena.parents = generateArenaBoard(arena.bubbleCount);
+      arena.coords = packNestedCircles(arena.parents);
+      arena.mask = (1 << arena.parents.length) - 1;
+      arena.turn = 1;
+      arena.playerTurn = true;
+      arena.over = false;
+      renderArena();
+    }
+
+    function countBits(x) {
+      let c = 0;
+      while (x) { x &= (x - 1); c++; }
+      return c;
+    }
+
+    function renderArena() {
+      const oppIsSage = arena.opp === 'sage';
+      document.getElementById('arenaTitle').textContent = `Arena · ${arena.parents.length} Bubbles (${countBits(arena.mask)} left)`;
+      document.getElementById('arenaOppName').textContent = oppIsSage ? 'The Sage · Optimal Solver' : 'The Toddler · Random Moves';
+      document.getElementById('arenaPassBtn').disabled = arena.over || !arena.playerTurn || arena.turn !== 1;
+
+      const winsNow = solveAllWinningMoves(arena.parents, arena.mask);
+      const parityEl = document.getElementById('arenaParityHint');
+      parityEl.textContent = arena.over
+        ? ''
+        : (winsNow.length > 0 ? `Solver check: ${winsNow.length} winning move(s) exist` : 'Solver check: 2nd-player advantage (Pass Turn 1!)');
+
+      const avatarEl = document.getElementById('arenaAvatar');
+      if (!arena.over) {
+        avatarEl.innerHTML = oppIsSage ? sageSVG('neutral') : toddlerSVG('happy');
+      }
+
+      renderBubblesSVG(document.getElementById('arenaBoard'), arena.parents, arena.mask, {
+        coords: arena.coords,
+        locked: arena.over || !arena.playerTurn,
+        onSelect: (id) => handlePlayerArenaMove(id)
+      });
+    }
+
+    function handlePlayerArenaMove(id) {
+      if (arena.over || !arena.playerTurn) return;
+      const anc = computeAncestorMasks(arena.parents);
+      playPop(460);
+      arena.mask &= ~anc[id];
+
+      if (arena.mask === 0) {
+        arena.over = true;
+        document.getElementById('arenaStatus').textContent = 'You popped the last bubble — YOU WIN!';
+        document.getElementById('arenaStatus').className = 'status-msg win';
+        document.getElementById('arenaAvatar').innerHTML = arena.opp === 'sage' ? sageSVG('wry') : toddlerSVG('oops');
+        document.getElementById('arenaSpeech').textContent = arena.opp === 'sage'
+          ? 'Impressive! You navigated the nested parity cleanly.'
+          : 'Whoa! Where did all my bubbles go?!';
+        renderArena();
+        return;
+      }
+
+      arena.playerTurn = false;
+      arena.turn += 1;
+      document.getElementById('arenaStatus').textContent = `${arena.opp === 'sage' ? 'The Sage' : 'The Toddler'} is thinking…`;
+      document.getElementById('arenaStatus').className = 'status-msg';
+      renderArena();
+
+      setTimeout(runAiTurn, 540);
+    }
+
+    function runAiTurn() {
+      if (arena.over) return;
+      const anc = computeAncestorMasks(arena.parents);
+      const avail = [];
+      for (let i = 0; i < arena.parents.length; i++) {
+        if (arena.mask & (1 << i)) avail.push(i);
+      }
+      if (!avail.length) return;
+
+      let pick;
+      if (arena.opp === 'sage') {
+        const wins = solveAllWinningMoves(arena.parents, arena.mask);
+        pick = wins.length ? wins[Math.floor(Math.random() * wins.length)] : avail[Math.floor(Math.random() * avail.length)];
+      } else {
+        pick = avail[Math.floor(Math.random() * avail.length)];
+      }
+
+      playPop(340);
+      arena.mask &= ~anc[pick];
+
+      if (arena.mask === 0) {
+        arena.over = true;
+        document.getElementById('arenaStatus').textContent = `${arena.opp === 'sage' ? 'The Sage' : 'The Toddler'} popped the last bubble!`;
+        document.getElementById('arenaStatus').className = 'status-msg lose';
+        document.getElementById('arenaAvatar').innerHTML = arena.opp === 'sage' ? sageSVG('smug') : toddlerSVG('silly');
+        document.getElementById('arenaSpeech').textContent = arena.opp === 'sage'
+          ? 'Checkmate in bubbles. Try Passing Turn 1 when the opening parity favors Player 2!'
+          : 'Hehe! I popped the big shiny one and won!';
+        renderArena();
+        return;
+      }
+
+      arena.playerTurn = true;
+      arena.turn += 1;
+      document.getElementById('arenaStatus').textContent = `Turn ${arena.turn} · Your move`;
+      document.getElementById('arenaSpeech').textContent = arena.opp === 'sage'
+        ? 'Your turn. Every remaining inner ring still counts!'
+        : 'Ooh, I popped one! Your turn!';
+      renderArena();
+    }
+
+    document.getElementById('arenaPassBtn').onclick = () => {
+      if (arena.turn !== 1 || !arena.playerTurn || arena.over) return;
+      arena.playerTurn = false;
+      arena.turn = 2;
+      document.getElementById('arenaSpeech').textContent = 'Smart! You passed Turn 1 so the AI must break the symmetry first.';
+      document.getElementById('arenaStatus').textContent = 'Passed Turn 1 · AI moving…';
+      renderArena();
+      setTimeout(runAiTurn, 540);
+    };
+
+    document.getElementById('arenaNewBtn').onclick = initArena;
+    document.getElementById('lvlDownBtn').onclick = () => {
+      arena.bubbleCount = Math.max(4, arena.bubbleCount - 1);
+      initArena();
+    };
+    document.getElementById('lvlUpBtn').onclick = () => {
+      arena.bubbleCount = Math.min(13, arena.bubbleCount + 1);
+      initArena();
+    };
+    document.querySelectorAll('[data-opp]').forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll('[data-opp]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        arena.opp = btn.dataset.opp;
+        initArena();
+      };
+    });
+
+    // =========================================================================
+    // 6. SVG Asset Kit Tab Population
+    // =========================================================================
+    function renderAssetKit() {
+      const sageStates = [
+        ['neutral', 'Neutral', 'Default board guide'],
+        ['hint', 'Hinting', 'Shows winning clue'],
+        ['smug', 'Smug Win', 'Sage takes final pop'],
+        ['wry', 'Impressed', 'Player beats Sage'],
+      ];
+      document.getElementById('kitSageGrid').innerHTML = sageStates.map(([m, name, note]) => `
+        <div class="kit-tile">
+          ${sageSVG(m)}
+          <div class="kit-label">${name}</div>
+          <div class="kit-note">${note}</div>
+        </div>
+      `).join('');
+
+      const toddlerStates = [
+        ['happy', 'Playful', 'Turn start'],
+        ['silly', 'Cheeky Win', 'Lucky pop'],
+        ['oops', 'Surprised', 'Player wins'],
+      ];
+      document.getElementById('kitToddlerGrid').innerHTML = toddlerStates.map(([m, name, note]) => `
+        <div class="kit-tile">
+          ${toddlerSVG(m)}
+          <div class="kit-label">${name}</div>
+          <div class="kit-note">${note}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('kitBadgesGrid').innerHTML = TIERS.map((t) => `
+        <div class="kit-tile">
+          <div style="width:42px;height:42px;">${tierBadgeSVG(t)}</div>
+          <div class="kit-label">${t.key} · ${t.label}</div>
+          <div class="kit-note">${t.day}</div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. Navigation, Theme & Audio Toggles
+    // =========================================================================
+    document.querySelectorAll('.mode-tab').forEach((tab) => {
+      tab.onclick = () => {
+        document.querySelectorAll('.mode-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.tab;
+        ['daily', 'arena', 'kit'].forEach((v) => {
+          document.getElementById(`view-${v}`).hidden = v !== target;
+        });
+      };
+    });
+
+    document.getElementById('themeBtn').onclick = () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      document.getElementById('themeBtn').textContent = isDark ? 'Dark' : 'Light';
+      document.getElementById('themeBtn').classList.toggle('active', !isDark);
+    };
+
+    document.getElementById('soundBtn').onclick = () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundBtn').textContent = soundEnabled ? 'SFX: On' : 'SFX: Off';
+      if (soundEnabled) playPop(520);
+    };
+
+    // Boot
+    renderDaily();
+    initArena();
+    renderAssetKit();
+  </script>
+</body>
+</html>
